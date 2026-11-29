@@ -600,8 +600,7 @@ fn format_group_markdown(group: &BenchGroupResult, unit: &TimeUnit) -> String {
         };
         let throughput = group
             .data_bytes
-            .map(|db| format_throughput(s.ops_per_second, db))
-            .unwrap_or_default();
+            .map_or_default(|db| format_throughput(s.ops_per_second, db));
         rows.push(vec![
             r.name.clone(),
             format_number(s.ops_per_second),
@@ -1101,8 +1100,7 @@ fn main() {
             );
             let throughput = group
                 .data_bytes
-                .map(|db| format_throughput(result.stats.ops_per_second, db))
-                .unwrap_or_default();
+                .map_or_default(|db| format_throughput(result.stats.ops_per_second, db));
             let ratio_str = if best_ops > 0.0 {
                 let ratio = best_ops / result.stats.ops_per_second;
                 if ratio > 1.05 {
@@ -1186,8 +1184,7 @@ fn main() {
         .output()
         .ok()
         .and_then(|o| String::from_utf8(o.stdout).ok())
-        .map(|s| format!("_{}", s.trim()))
-        .unwrap_or_default();
+        .map_or_default(|s| format!("_{}", s.trim()));
     let base_path = results_dir.join(format!("{ts}_wasmtime{commit}"));
     let history_json = format!("{}.json", base_path.display());
     std::fs::write(&history_json, &json)

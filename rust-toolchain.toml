@@ -2,7 +2,7 @@
 # denies warnings — a floating toolchain would break the build on new lints. It
 # also holds the WASM sizes `validate:size` checks steady. Bump deliberately.
 [toolchain]
-channel = "1.99.1"
+channel = "1.100.1"
 components = ["rustfmt", "clippy"]
 # wasm-pack builds for wasm32-unknown-unknown, cargo-component for wasm32-wasip1
 targets = ["wasm32-unknown-unknown", "wasm32-wasip1"]
