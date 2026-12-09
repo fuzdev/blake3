@@ -45,10 +45,10 @@
     "release": "gro task scripts/release.task.ts"
   },
   "devDependencies": {
-    "@fuzdev/fuz_schema": "^0.6.1",
-    "@fuzdev/fuz_util": "^0.84.0",
-    "@fuzdev/gro": "^0.240.0",
-    "@fuzdev/tsv": "^0.8.1",
+    "@fuzdev/fuz_schema": "^0.7.1",
+    "@fuzdev/fuz_util": "^0.86.0",
+    "@fuzdev/gro": "^0.241.0",
+    "@fuzdev/tsv": "^0.10.0",
     "@types/node": "^24.10.1",
     "blake3-wasm": "^2.1.5",
     "typescript": "^6.0.3"
