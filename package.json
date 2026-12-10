@@ -46,8 +46,8 @@
   },
   "devDependencies": {
     "@fuzdev/fuz_schema": "^0.7.1",
-    "@fuzdev/fuz_util": "^0.86.0",
-    "@fuzdev/gro": "^0.241.0",
+    "@fuzdev/fuz_util": "^0.87.0",
+    "@fuzdev/gro": "^0.242.0",
     "@fuzdev/tsv": "^0.10.0",
     "@types/node": "^24.10.1",
     "blake3-wasm": "^2.1.5",
