@@ -1,9 +1,9 @@
 import { meta } from '@fuzdev/fuz_schema/meta.ts';
 import * as s from '@fuzdev/fuz_schema/schema.ts';
+import { posix_resolve } from '@fuzdev/fuz_util/path.ts';
 import { fs } from '@fuzdev/gro/fs.ts';
-import { create_fs_paths } from '@fuzdev/gro/fs_paths.ts';
+import { is_fs_error } from '@fuzdev/gro/fs_error.ts';
 import { cwd } from '@fuzdev/gro/cwd.ts';
-import { env } from '@fuzdev/gro/env.ts';
 import type { Task } from '@fuzdev/gro/task.ts';
 import { TaskError } from '@fuzdev/gro/task_error.ts';
 
@@ -31,14 +31,16 @@ export const task: Task<Args> = {
 				'pass exactly one package directory: gro task scripts/patch_npm_package.task.ts <pkg-dir>'
 			);
 		}
-		const fs_paths = create_fs_paths(fs, { cwd: cwd(), home: env.get('HOME') });
-		const opened = await fs_paths.open_dir_path(pkg_path);
-		const info = opened && (await opened.dir.stat(opened.path || '.'));
-		if (!opened || info?.kind !== 'directory') {
+		// opened by its own path, so a write grant on the package directory alone reaches it
+		const pkg_dir = await fs.open_dir(posix_resolve(cwd(), pkg_path)).catch((error: unknown) => {
+			if (is_fs_error(error, 'not_found') || is_fs_error(error, 'not_a_directory')) return null;
+			throw error;
+		});
+		if (pkg_dir === null) {
 			throw new TaskError(`no package directory at ${pkg_path}: build it with wasm-pack first`);
 		}
 		await patch_npm_package({
-			pkg_dir: opened.path === '' ? opened.dir : opened.dir.dir(opened.path),
+			pkg_dir,
 			project: fs.project.readonly(),
 			log: (message) => log.info(`${pkg_path}: ${message}`)
 		});

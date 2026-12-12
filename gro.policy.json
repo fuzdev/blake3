@@ -1,0 +1,7 @@
+{
+	"tasks": {
+		"scripts/patch_npm_package.task.ts": {},
+		"scripts/validate_bench_results.task.ts": {},
+		"scripts/validate_wasm_size.task.ts": {}
+	}
+}
