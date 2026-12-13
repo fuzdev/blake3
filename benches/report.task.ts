@@ -2,10 +2,12 @@ import * as s from '@fuzdev/fuz_schema/schema.ts';
 import { fs } from '@fuzdev/gro/fs.ts';
 import { GIT_LOCAL_PASS_ENV } from '@fuzdev/gro/git.ts';
 import { spawn } from '@fuzdev/gro/spawn.ts';
+import { stdout } from '@fuzdev/gro/stdout.ts';
 import type { Task } from '@fuzdev/gro/task.ts';
 import { TaskError } from '@fuzdev/gro/task_error.ts';
 
 import type { BenchSuiteResult } from './lib/bench_result.ts';
+import { create_styler } from './lib/color.ts';
 import { render_report } from './lib/report.ts';
 import { format_error_detail } from '@fuzdev/gro/error_detail.ts';
 
@@ -44,18 +46,25 @@ export const task: Task<Args> = {
 		}
 
 		const now = new Date().toISOString();
-		const report = render_report(runtimes, { date: now.split('T')[0]! });
+		const report = render_report(runtimes, {
+			date: now.split('T')[0]!,
+			st: create_styler(stdout.colors)
+		});
 		log.raw(report.text);
 
 		// the markdown is saved under a fixed name and as history
 		const short = await get_git_commit_short();
-		const history_path = `${RESULTS_DIR}/${now.replace(/[:.]/g, '-').slice(0, 19)}_report${
+		const history_file = `${now.replace(/[:.]/g, '-').slice(0, 19)}_report${
 			short ? `_${short}` : ''
 		}.md`;
-		await project.write(`${RESULTS_DIR}/report.md`, report.markdown);
-		await project.write(history_path, report.markdown);
+		// opened by path, the directory `--allow-write=benches/results` grants on gro's binary
+		const results = await fs.open_dir(`${project.path}/${RESULTS_DIR}`);
+		await results.write('report.md', report.markdown);
+		await results.write(history_file, report.markdown);
 
-		log.raw(`\nMarkdown saved to ${RESULTS_DIR}/report.md\nHistory saved to ${history_path}`);
+		log.raw(
+			`\nMarkdown saved to ${RESULTS_DIR}/report.md\nHistory saved to ${RESULTS_DIR}/${history_file}`
+		);
 	}
 };
 

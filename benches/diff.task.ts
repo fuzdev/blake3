@@ -5,10 +5,12 @@ import { fs } from '@fuzdev/gro/fs.ts';
 import { create_fs_paths } from '@fuzdev/gro/fs_paths.ts';
 import { cwd } from '@fuzdev/gro/cwd.ts';
 import { env } from '@fuzdev/gro/env.ts';
+import { stdout } from '@fuzdev/gro/stdout.ts';
 import type { Task } from '@fuzdev/gro/task.ts';
 import { ReportedError, TaskError } from '@fuzdev/gro/task_error.ts';
 
 import type { BenchSuiteResult } from './lib/bench_result.ts';
+import { create_styler } from './lib/color.ts';
 import { render_diff, type DiffInput } from './lib/diff.ts';
 
 const RESULTS_DIR = 'benches/results';
@@ -62,7 +64,7 @@ export const task: Task<Args> = {
 			throw new TaskError('pass two result files, base then current, or none for the latest two');
 		}
 
-		const report = render_diff(base, current, threshold);
+		const report = render_diff(base, current, threshold, create_styler(stdout.colors));
 		log.raw(report.lines.join('\n'));
 		if (report.regressions > 0) throw new ReportedError();
 	}

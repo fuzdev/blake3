@@ -77,7 +77,7 @@ blake3/
 │   │   ├── report.ts              # Report rendering (pure)
 │   │   ├── diff.ts                # Diff rendering (pure)
 │   │   ├── markdown_table.ts      # Markdown table alignment
-│   │   └── color.ts               # ANSI styling (st is node:util styleText)
+│   │   └── color.ts               # ANSI styling over fuz_util's styler, colored by gro's stdout.colors
 │   ├── deno/
 │   │   └── bench.ts               # Deno benchmark entry point
 │   └── node/

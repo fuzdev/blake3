@@ -1,24 +1,31 @@
 /**
- * ANSI styling for the benchmark modules: `node:util`'s `styleText` as `st`,
- * and the runtime colors for bar charts.
+ * ANSI styling for the bench reports, over fuz_util's `StyleText`, and the runtime colors
+ * for bar charts. It reaches no runtime API, so gro's binary loads it with the bench tasks,
+ * which decide coloring by gro's `stdout.colors`.
  */
 
-import { styleText } from 'node:util';
+import { style_text_ansi, type StyleName, type StyleText } from '@fuzdev/fuz_util/print.ts';
 
-type Format = Parameters<typeof styleText>[0];
+/** Leaves text plain. */
+export const style_none: StyleText = (_format, text) => text;
 
-export const st = styleText;
+/**
+ * The styler for output that's colored or not, as the caller decided,
+ * like gro's `stdout.colors`.
+ */
+export const create_styler = (colors: boolean): StyleText =>
+	colors ? style_text_ansi : style_none;
 
-/** Fixed runtime → format mapping for bar charts. */
-const RUNTIME_FORMATS: Record<string, Format> = {
+/** Fixed runtime → style mapping for bar charts. */
+const RUNTIME_FORMATS: Record<string, StyleName> = {
 	Bun: 'yellow',
 	Deno: 'cyan',
 	'Node.js': 'green',
 	Wasmtime: 'magenta'
 };
 
-const FALLBACK: Format[] = ['cyan', 'green', 'yellow', 'magenta'];
+const FALLBACK: Array<StyleName> = ['cyan', 'green', 'yellow', 'magenta'];
 
-/** Get the style format for a runtime by name (or index fallback). */
-export const runtime_format = (name: string, index = 0): Format =>
+/** Get the style for a runtime by name (or index fallback). */
+export const runtime_format = (name: string, index = 0): StyleName =>
 	RUNTIME_FORMATS[name] ?? FALLBACK[index % FALLBACK.length]!;

@@ -15,6 +15,14 @@ npm run bench:diff                 # Regression detection between two result fil
 npm run bench:diff -- --threshold 10 --runtime deno   # flags go after `--`
 ```
 
+Both tasks also run on gro's binary, with the grants each needs after the command word:
+
+```bash
+gro task --allow-write=benches/results --allow-run=git '--allow-run-env=GIT_*,XDG_CONFIG_HOME,SUDO_UID' benches/report.task.ts
+gro task benches/diff.task.ts                        # the latest two timestamped runs
+gro task --allow-env=HOME benches/diff.task.ts a.json b.json   # two paths; --allow-read= for one outside the project
+```
+
 ## Structure
 
 ```
@@ -31,7 +39,7 @@ benches/
 │   ├── report.ts                  # Report rendering (pure)
 │   ├── diff.ts                    # Diff rendering (pure)
 │   ├── markdown_table.ts          # Markdown table alignment
-│   └── color.ts                   # ANSI styling
+│   └── color.ts                   # ANSI styling over fuz_util's styler (the tasks color by gro's stdout.colors)
 ├── deno/
 │   └── bench.ts                   # Deno benchmark entry point
 └── node/

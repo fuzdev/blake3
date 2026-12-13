@@ -6,6 +6,7 @@
  * @module
  */
 
+import type { StyleText } from '@fuzdev/fuz_util/print.ts';
 import { time_format, time_unit_detect_best } from '@fuzdev/fuz_util/time.ts';
 
 import {
@@ -16,12 +17,14 @@ import {
 	get_bench_section,
 	SECTION_HEADERS
 } from './bench_result.ts';
-import { runtime_format, st } from './color.ts';
+import { runtime_format, style_none } from './color.ts';
 import { align_markdown_tables } from './markdown_table.ts';
 
 export interface RenderReportOptions {
 	/** The report's date, `YYYY-MM-DD`, in the markdown header. */
 	date: string;
+	/** Styles the terminal text, plain by default. */
+	st?: StyleText;
 }
 
 export interface BenchReport {
@@ -37,7 +40,7 @@ export interface BenchReport {
  */
 export const render_report = (
 	runtimes: ReadonlyArray<BenchSuiteResult>,
-	{ date }: RenderReportOptions
+	{ date, st = style_none }: RenderReportOptions
 ): BenchReport => {
 	if (runtimes.length === 0) throw Error('render_report needs at least one runtime');
 	const first = runtimes[0]!;

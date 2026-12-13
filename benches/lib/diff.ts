@@ -6,10 +6,11 @@
  */
 
 import { benchmark_stats_compare } from '@fuzdev/fuz_util/benchmark_stats.ts';
+import type { StyleText } from '@fuzdev/fuz_util/print.ts';
 import { time_format, time_unit_detect_best } from '@fuzdev/fuz_util/time.ts';
 
 import type { BenchGroupResult, BenchSuiteResult } from './bench_result.ts';
-import { st } from './color.ts';
+import { style_none } from './color.ts';
 
 interface DiffEntry {
 	group: string;
@@ -40,11 +41,13 @@ export interface DiffReport {
  * Compares `current` against `base`.
  * @param threshold_pct - the change in percent a significant difference must exceed
  * to count as a regression or an improvement
+ * @param st - styles the lines, plain by default
  */
 export const render_diff = (
 	{ path: base_path, result: base }: DiffInput,
 	{ path: current_path, result: current }: DiffInput,
-	threshold_pct: number
+	threshold_pct: number,
+	st: StyleText = style_none
 ): DiffReport => {
 	const lines: Array<string> = [];
 

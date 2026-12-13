@@ -20,6 +20,7 @@ import type { FsDir } from '@fuzdev/gro/fs.ts';
 import type { SpawnCallOptions, SpawnOutput, SpawnResult } from '@fuzdev/gro/spawn.ts';
 
 import type { BenchSuiteResult } from '../benches/lib/bench_result.ts';
+import { create_styler } from '../benches/lib/color.ts';
 import { render_diff } from '../benches/lib/diff.ts';
 import { align_markdown_tables } from '../benches/lib/markdown_table.ts';
 import { render_report } from '../benches/lib/report.ts';
@@ -462,6 +463,31 @@ describe('bench results', () => {
 		const slower = { path: 'current.json', result: make_result('Node.js', 1500) };
 		assert.strictEqual(render_diff(base, slower, 5).regressions, 2);
 		assert.strictEqual(render_diff(base, base, 5).regressions, 0);
+	});
+
+	test('the terminal text is colored only when the styler says so', () => {
+		const base = { path: 'base.json', result: make_result('Node.js', 1000) };
+		const slower = { path: 'current.json', result: make_result('Node.js', 1500) };
+		const runtimes = [make_result('Deno', 1200), make_result('Node.js', 1000)];
+		const plain = [
+			render_diff(base, slower, 5).lines.join('\n'),
+			render_report(runtimes, { date: '2026-01-02' }).text
+		];
+		for (const text of plain) assert.doesNotMatch(text, /\u001b\[/);
+		assert.deepStrictEqual(
+			[
+				render_diff(base, slower, 5, create_styler(false)).lines.join('\n'),
+				render_report(runtimes, { date: '2026-01-02', st: create_styler(false) }).text
+			],
+			plain
+		);
+		const colored = render_diff(base, slower, 5, create_styler(true)).lines.join('\n');
+		assert.match(colored, /\u001b\[1mBenchmark Diff Report\u001b\[22m/);
+		assert.match(colored, /\u001b\[31mREGRESSION/);
+		const report = render_report(runtimes, { date: '2026-01-02', st: create_styler(true) });
+		assert.match(report.text, /\u001b\[36mDeno/);
+		assert.match(report.text, /\u001b\[32mNode\.js/);
+		assert.doesNotMatch(report.markdown, /\u001b\[/);
 	});
 
 	test('the markdown report is aligned and dated as given', () => {

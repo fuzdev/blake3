@@ -9,6 +9,7 @@
 import { execSync } from 'node:child_process';
 import { mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { styleText as st } from 'node:util';
 import { Benchmark } from '@fuzdev/fuz_util/benchmark.ts';
 import { benchmark_format_markdown } from '@fuzdev/fuz_util/benchmark_format.ts';
 import type { BenchmarkResult } from '@fuzdev/fuz_util/benchmark_types.ts';
@@ -22,7 +23,6 @@ import {
 	get_bench_section,
 	SECTION_HEADERS
 } from './bench_result.ts';
-import { st } from './color.ts';
 
 export interface HasherInstance {
 	update(data: Uint8Array): void;
