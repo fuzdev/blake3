@@ -54,7 +54,7 @@ blake3_wasm: `RUSTFLAGS='-C opt-level=s -C target-feature=+simd128'` and wasm-op
 blake3_component: `RUSTFLAGS='-C opt-level=3 -C target-feature=+simd128'` and wasm-opt `-O3 --enable-simd --enable-bulk-memory --enable-nontrapping-float-to-int --enable-mutable-globals --enable-sign-ext --strip-producers`.
 blake3_wasm_small: `RUSTFLAGS='-C opt-level=s'` (no SIMD flags) and wasm-opt `-Os --enable-bulk-memory --enable-nontrapping-float-to-int --enable-mutable-globals --enable-sign-ext --strip-producers`.
 
-Note: wasm-pack doesn't support `--profile` (conflicts with `--release`), so RUSTFLAGS is the mechanism for overriding optimization level.
+RUSTFLAGS in each build script override the release profile's optimization level; wasm-pack's `--profile` isn't used.
 
 ## Package Entry Points
 
