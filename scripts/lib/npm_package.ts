@@ -9,7 +9,7 @@
  *   guards every export until then
  * - `gro.js`, the entry for Gro's runtime (the `gro` condition), the package's API over the
  *   runtime's native BLAKE3, `@fuzdev/gro/blake3.ts`, with no WASM
- * - `index.d.ts`, the declarations for both entries
+ * - `index.d.ts`, the declarations for every entry
  * - `README.md`, the repo README's user-facing part, and `LICENSE`
  *
  * and patches `package.json` with the npm name, metadata, and exports map.

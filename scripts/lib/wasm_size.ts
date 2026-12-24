@@ -118,10 +118,12 @@ export const validate_wasm_size = async (project: FsReadDir): Promise<WasmSizeRe
 		report.lines.push('', '=== Relative size check ===');
 		const diff = simd_size - small_size;
 		const diff_kb = (diff / 1024).toFixed(1);
+		const min_kb = (SIMD_SIZE_DIFFERENCE.min_bytes / 1024).toFixed(1);
+		const max_kb = (SIMD_SIZE_DIFFERENCE.max_bytes / 1024).toFixed(1);
 		if (diff < SIMD_SIZE_DIFFERENCE.min_bytes) {
-			fail(`SIMD - small = ${diff_kb} KB — expected ≥10 KB difference (SIMD code missing?)`);
+			fail(`SIMD - small = ${diff_kb} KB — expected ≥${min_kb} KB difference (SIMD code missing?)`);
 		} else if (diff > SIMD_SIZE_DIFFERENCE.max_bytes) {
-			fail(`SIMD - small = ${diff_kb} KB — expected ≤25 KB difference (unexpected bloat)`);
+			fail(`SIMD - small = ${diff_kb} KB — expected ≤${max_kb} KB difference (unexpected bloat)`);
 		} else {
 			pass(`SIMD - small = ${diff_kb} KB (${diff} bytes)`);
 		}

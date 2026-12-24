@@ -9,7 +9,7 @@
     "build:wasm:simd": "rm -rf crates/blake3_wasm/pkg && RUSTFLAGS='-C opt-level=s -C target-feature=+simd128' wasm-pack build crates/blake3_wasm --scope fuzdev --target web --release --out-dir pkg && gro task scripts/patch_npm_package.task.ts crates/blake3_wasm/pkg",
     "build:wasm:small": "rm -rf crates/blake3_wasm_small/pkg && RUSTFLAGS='-C opt-level=s' wasm-pack build crates/blake3_wasm_small --scope fuzdev --target web --release --out-dir pkg && gro task scripts/patch_npm_package.task.ts crates/blake3_wasm_small/pkg",
     "build:component": "RUSTFLAGS='-C opt-level=3 -C target-feature=+simd128' cargo component build -p blake3_component --release && mkdir -p pkg/component && cp target/wasm32-wasip1/release/blake3_component.wasm pkg/component/",
-    "clean": "cargo clean && rm -rf crates/blake3_wasm/pkg crates/blake3_wasm_small/pkg pkg && rm -rf benches/results",
+    "clean": "cargo clean && rm -rf crates/blake3_wasm/pkg crates/blake3_wasm_small/pkg pkg && git clean -fdXq benches/results",
     "typecheck": "cargo check --workspace && gro typecheck",
     "test:rust": "cargo test --workspace",
     "lint": "cargo clippy --workspace --all-targets -- -D warnings",
@@ -41,7 +41,7 @@
     "bench:wasmtime:run": "cargo run -p blake3_bench_wasmtime --release",
     "bench:report": "gro task benches/report.task.ts",
     "bench:diff": "gro task benches/diff.task.ts",
-    "bench:clean": "rm -rf benches/results",
+    "bench:clean": "git clean -fdXq benches/results",
     "release": "gro task scripts/release.task.ts"
   },
   "devDependencies": {
