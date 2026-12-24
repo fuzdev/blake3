@@ -20,7 +20,7 @@ It enables [blake3](https://crates.io/crates/blake3)'s WASM SIMD optimizations
 and is 2-3x faster at 64KB+ inputs on Deno and Node.
 [`@fuzdev/blake3-wasm-small`](https://www.npmjs.com/package/@fuzdev/blake3-wasm-small)
 is ~30% smaller but loses the 2-3x SIMD gains
-(but it's up to ~2.5x faster on Bun, which has a WASM SIMD problem).
+(but it's up to ~1.9x faster on Bun, which has a WASM SIMD problem).
 See [benchmarks](#benchmarks) for details
 (includes a comparison to the [SIMD-lacking](https://github.com/connor4312/blake3/issues/56)
 [@connor4312/blake3](https://github.com/connor4312/blake3),
@@ -268,7 +268,7 @@ cargo check --workspace        # fast Rust typecheck
 npm run check                  # full check (typecheck + test:rust + test:tooling + clippy + rustdoc + fmt)
 npm run compare                # build + correctness: all builds vs test vectors
 npm run test                   # all correctness tests (requires built artifacts)
-npm run validate               # everything: check + build + test + validate:*
+npm run validate               # check + build + test + validate:size
 npm run bench                  # performance: cross-runtime benchmarks
 ```
 

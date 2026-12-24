@@ -1,6 +1,14 @@
 # wit/blake3.wit
 
-WIT (WebAssembly Interface Type) definition for the `fuzdev:blake3` component.
+WIT (WebAssembly Interface Type) definition for the `fuzdev:blake3` component. An interface change
+starts here.
+
+- **Implementation:** `crates/blake3_component/src/lib.rs` via `wit-bindgen`
+- **Rust bindings:** `wasmtime::component::bindgen!` in `crates/blake3_bench_wasmtime/`
+- **Correctness:** `npm run compare:component` builds the component and checks it via Wasmtime
+  against the test vectors, every operation but `reset`
+
+The world `blake3` exports `hashing` and imports nothing (pure computation).
 
 ## Kebab-case Is Required
 
@@ -13,41 +21,8 @@ binding generators to convert to the idiomatic casing of any target language
 
 ## Spec Reference
 
-| Spec            | Local                 | Upstream                                                                      |
-| --------------- | --------------------- | ----------------------------------------------------------------------------- |
-| Component Model | `../component-model/` | [WebAssembly/component-model](https://github.com/WebAssembly/component-model) |
+The [component model](https://github.com/WebAssembly/component-model) spec, cloned beside this repo
+as `component-model`:
 
-```bash
-git clone https://github.com/WebAssembly/component-model ~/dev/component-model
-```
-
-Key sections for WIT:
-
-- `../component-model/design/mvp/WIT.md` lines 772-800 (identifier rules, kebab-case)
-- `../component-model/design/mvp/Explainer.md` lines 2671-2690 (rationale for kebab-case)
-
-## API Surface
-
-**Package:** `fuzdev:blake3@0.0.1`
-
-**World `blake3`:** exports `hashing`, imports nothing (pure computation).
-
-**Enum `hash-error`:** `invalid-key-length` — returned when key is not exactly 32 bytes.
-
-**Interface `hashing`:**
-
-| Function     | Signature                                                         |
-| ------------ | ----------------------------------------------------------------- |
-| `hash`       | `(data: list<u8>) -> list<u8>`                                    |
-| `keyed-hash` | `(key: list<u8>, data: list<u8>) -> result<list<u8>, hash-error>` |
-| `derive-key` | `(context: string, key-material: list<u8>) -> list<u8>`           |
-
-**Resource `hasher`:** streaming interface with `constructor()`, `new-keyed` (returns `result<hasher, hash-error>`),
-`new-derive-key`, `update`, `finalize`, `finalize-and-reset`, `reset`.
-
-## How It's Consumed
-
-- **Build:** `cargo component build -p blake3_component --release`
-- **Rust bindings:** `wasmtime::component::bindgen!` in `crates/blake3_bench_wasmtime/`
-- **Implementation:** `crates/blake3_component/src/lib.rs` via `wit-bindgen`
-- **Correctness:** `npm run compare:component` (verifies all operations + error paths via Wasmtime)
+- `design/mvp/WIT.md` § WIT Identifiers: the identifier rules
+- `design/mvp/Explainer.md` § Import and Export Definitions: the rationale for kebab-case
