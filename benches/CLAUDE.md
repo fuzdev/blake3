@@ -9,8 +9,8 @@ binary). The runners and the pipeline: `docs/architecture.md` § Benchmark Archi
   already built, so run `npm run bench:build` first after a change. The entry files' headers list
   the variables. Wasmtime reads only `BENCH_DURATION` and `BENCH_WARMUP`, so its results always go
   to `benches/results/wasmtime.json`.
-- `npm run bench:clean` and `npm run clean` delete the committed `results/report.md` too, which
-  `npm run check` reads, so restore it after either.
+- `npm run bench:clean` and `npm run clean` delete the gitignored results and keep the committed
+  `results/report.md`, which `npm run check` reads.
 - The result shape is written twice, in `lib/bench_result.ts` and as Rust structs in
   `crates/blake3_bench_wasmtime/src/main.rs`. Change both, and the checks in
   `scripts/lib/bench_result_validate.ts`, then run `npm run validate:bench` on new results.

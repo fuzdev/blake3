@@ -127,13 +127,13 @@ JS runtimes benchmark 3 implementations across one-shot functions (hash, keyed_h
 
 The stream convenience functions run on our two builds only, since the npm package has none.
 
-Wasmtime benchmarks the component via the WASI component model (hash, keyed_hash, derive_key, streaming).
+Wasmtime benchmarks the component via the WASI component model (hash, keyed_hash, derive_key, streaming), with MAD-based outlier removal matching the JS `Benchmark` class.
 
 ### Pipeline
 
 `npm run bench` chains: `bench:build` → `bench:deno` → `bench:node` → `bench:bun` → `bench:wasmtime:run` → `bench:report` → `validate:bench`
 
-Each entry point writes structured JSON to `benches/results/{runtime}.json` plus timestamped history files (`{timestamp}_{runtime}_{commit}.{json,md}`). The report auto-discovers the latest JSON files and produces a cross-runtime comparison with throughput, SIMD speedup table, and WASM binary sizes.
+Each entry point writes structured JSON to `benches/results/{runtime}.json` plus timestamped history files (`{timestamp}_{runtime}_{commit}.{json,md}`). The report auto-discovers the latest JSON files and produces a cross-runtime comparison with throughput, SIMD speedup table, and WASM binary sizes, printed as text and saved as markdown.
 
 ### WASM calls per operation
 
@@ -172,11 +172,5 @@ The scripts are gro tasks (`*.task.ts`) on gro's host modules, with their logic 
 - **`scripts/build_wasm.task.ts`** — Parallel WASM build orchestrator: runs the blake3_wasm and blake3_wasm_small builds concurrently.
 - **`scripts/test_npm.js`** — Node.js tests for npm packages (index.js, browser.js init-guard tests, and gro.js over a stand-in for the runtime's module). `PKG_DIR` env var selects the package to test.
 - **`scripts/test_tooling.ts`** — Unit tests for the tooling modules, the release pipeline against fakes, and the release task's flags; needs no build.
-- **`scripts/validate_bench_results.task.ts`** — Schema validation: checks bench result JSON against `BenchSuiteResult` structure to catch Rust/TS drift.
-- **`benches/deno/bench.ts`** — Performance: benchmarks in Deno, loading the same entries as Node.js and Bun
-- **`benches/node/bench.ts`** — Performance: benchmarks in Node.js and Bun (runtime configurable via env vars)
-- **`crates/blake3_bench_wasmtime/`** — Performance: benchmarks WASI component via Wasmtime. Uses MAD-based outlier removal matching the JS `Benchmark` class. Also provides `--compare` mode for component model correctness verification.
-- **`benches/report.task.ts`** — Cross-runtime comparison with ratio annotations and visual bars, printed as text and saved as markdown
-- **`benches/diff.task.ts`** — Regression detection between two result files using Welch's t-test and Cohen's d
-- **`blake3_debug`** — Rust binary for native reference hashing and test vectors
-- **Reference:** `npm:blake3-wasm` package in `node_modules/` for comparison
+
+The benchmark entries, the report and the diff: § Benchmark Architecture. Their validator: § Result Validation.
