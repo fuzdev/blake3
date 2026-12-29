@@ -72,7 +72,7 @@ describe('release task flags', () => {
 });
 
 describe('npm package generation', () => {
-	test('strips stream.ts to JavaScript', async () => {
+	test('strips stream.ts to JS', async () => {
 		const stream_ts = await fs.project.read_text(NPM_PACKAGE_SOURCES.stream_ts);
 		const stream_js = strip_stream_types(stream_ts);
 		assert.match(stream_js, /export function make_stream_functions\(\s*Hasher,\s*check\s*\)/);
